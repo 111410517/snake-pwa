@@ -1,11 +1,11 @@
 {
-  "name": "Neon Snake",
-  "short_name": "Snake",
-  "description": "Modern Neon Snake Game PWA",
-  "start_url": "./index.html",
+  "name": "極簡貪吃蛇",
+  "short_name": "極簡蛇",
+  "description": "極簡主義設計的貪吃蛇遊戲",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0a0e14",
-  "theme_color": "#00ff88",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
   "orientation": "portrait",
   "icons": [
     {

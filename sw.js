@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-snake-v1';
+const CACHE_NAME = 'snake-pwa-v1';
 const ASSETS = [
     './',
     './index.html',
@@ -6,17 +6,17 @@ const ASSETS = [
     './game.js',
     './manifest.json',
     './icons/icon-192.png',
-    './icons/icon-512.png'
+    './icons/icon-512.png',
+    'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap'
 ];
 
 // Install Event
 self.addEventListener('install', event => {
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('Caching assets');
-                return cache.addAll(ASSETS);
-            })
+        caches.open(CACHE_NAME).then(cache => {
+            console.log('Caching static assets');
+            return cache.addAll(ASSETS);
+        })
     );
 });
 
@@ -35,9 +35,8 @@ self.addEventListener('activate', event => {
 // Fetch Event
 self.addEventListener('fetch', event => {
     event.respondWith(
-        caches.match(event.request)
-            .then(cachedResponse => {
-                return cachedResponse || fetch(event.request);
-            })
+        caches.match(event.request).then(cacheRes => {
+            return cacheRes || fetch(event.request);
+        })
     );
 });
