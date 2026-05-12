@@ -24,7 +24,7 @@
         </header>
 
         <div class="stats-bar">
-            <div class="stat-item">
+            <div class="stat-item" id="score-container">
                 <span class="stat-label">SCORE</span>
                 <span id="score" class="stat-value">0</span>
             </div>
@@ -35,6 +35,7 @@
         </div>
 
         <div class="canvas-container">
+            <button class="pause-btn" id="btn-pause">PAUSE</button>
             <canvas id="gameCanvas"></canvas>
         </div>
 
@@ -53,7 +54,16 @@
         <div class="modal-content">
             <h2>GAME OVER</h2>
             <p>最終得分: <span id="finalScore">0</span></p>
-            <button class="btn-restart" id="btn-restart">重新開始</button>
+            <button class="btn-primary" id="btn-restart">重新開始</button>
+        </div>
+    </div>
+
+    <!-- Pause Menu Overlay -->
+    <div id="pauseOverlay" class="menu-overlay">
+        <div class="modal-content">
+            <h2>已暫停</h2>
+            <p>準備好繼續了嗎？</p>
+            <button class="btn-primary" id="btn-resume">繼續遊戲</button>
         </div>
     </div>
 

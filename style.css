@@ -88,12 +88,12 @@ h1 {
     position: relative;
     width: 100%;
     aspect-ratio: 1/1;
-    background: var(--glass-bg);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
     border: 2px solid var(--glass-border);
-    border-radius: 12px;
+    border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 0 40px rgba(0, 255, 136, 0.1);
+    box-shadow: 0 0 50px rgba(0, 255, 136, 0.05), inset 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 canvas {
@@ -226,5 +226,76 @@ canvas {
     z-index: 0;
 }
 
-.blob-1 { top: -100px; right: -100px; }
-.blob-2 { bottom: -100px; left: -100px; }
+.blob-1 { top: -100px; right: -100px; background: var(--primary); }
+.blob-2 { bottom: -100px; left: -100px; background: var(--secondary); }
+
+/* Score Animation */
+@keyframes scorePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); color: var(--primary); }
+    100% { transform: scale(1); }
+}
+
+.score-animate {
+    animation: scorePop 0.3s ease-out;
+}
+
+/* Pause Button */
+.pause-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 0.8rem;
+    backdrop-filter: blur(5px);
+}
+
+/* Pause Menu */
+#pauseMenu {
+    display: none;
+}
+
+#pauseMenu.active {
+    display: flex;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-overlay.active {
+    display: flex;
+}
+
+/* Improved Buttons */
+.btn-primary {
+    padding: 14px 35px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 16px;
+    color: var(--bg-dark);
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
+    margin: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 255, 136, 0.4);
+}
