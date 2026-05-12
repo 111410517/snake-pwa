@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Snake - 高質感貪吃蛇 PWA</title>
+    <meta name="description" content="一個充滿現代美感的貪吃蛇 Progressive Web App，支援電腦鍵盤與手機觸控遊玩。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="app-container">
+        <header>
+            <h1>NEON SNAKE</h1>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">SCORE</span>
+                <span id="score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">BEST</span>
+                <span id="high-score" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div class="mobile-controls">
+            <div class="control-btn up" id="ctrl-up">↑</div>
+            <div class="control-btn left" id="ctrl-left">←</div>
+            <div class="control-btn down" id="ctrl-down">↓</div>
+            <div class="control-btn right" id="ctrl-right">→</div>
+        </div>
+
+        <p class="controls-hint">使用方向鍵或 WASD 進行控制</p>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>GAME OVER</h2>
+            <p>最終得分: <span id="finalScore">0</span></p>
+            <button class="btn-restart" id="btn-restart">重新開始</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registered!', reg))
+                    .catch(err => console.log('SW registration failed!', err));
+            });
+        }
+    </script>
+</body>
+</html>
